@@ -31,7 +31,22 @@ def read_root():
     }
 
 # Define a new endpoint for retrieving crew members
-@app.get("/crew")
-def read_crew():
-    # Return the list of all crew members
-    return {"crew": crew}
+@app.get("/crew_path/{crew_id}")
+def read_crew_member_by_path(crew_id: int):
+    for member in crew:
+        if member["id"] == crew_id:
+            return crew
+
+    return {
+        "message": "Crew member not found"
+    }
+
+@app.get("crew_query/member")
+def read_crew_member_by_query(crew_id: int):
+    for member in crew:
+        if member["id"] == crew_id:
+            return member
+
+    return {
+        "message": "Crew member not found"
+    }
